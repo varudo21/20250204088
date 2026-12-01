@@ -1,0 +1,14 @@
+.env
+venv/
+.venv/
+envi/*
+!envi/.gitkeep
+__pycache__/
+*.pyc
+staticfiles/
+media/*
+!media/.gitkeep
+!media/perfil/
+!media/perfil/profile.jpg
+.idea/
+.vscode/

@@ -1,0 +1,33 @@
+{% extends 'portfolio/dashboard/base_dashboard.html' %}
+{% block content %}
+<div class="panel">
+  <div class="panel-head">
+    <h2><i class="bi {{ cfg.icon }} me-2"></i>Lista {{ cfg.title }}</h2>
+    <div class="d-flex gap-2 align-items-center">
+      <input type="search" id="tableSearch" class="form-control form-control-sm table-search" placeholder="Buka iha lista..." aria-label="Buka iha lista">
+      {% if can_add %}<a href="{% url cfg.url_add %}" class="btn btn-primary btn-sm text-nowrap"><i class="bi bi-plus-lg me-1"></i>Hatama {{ cfg.singular|capfirst }}</a>{% endif %}
+    </div>
+  </div>
+  <div class="table-responsive">
+    <table class="table align-middle table-hover mb-0">
+      <thead><tr>{% for h in headers %}<th>{{ h }}</th>{% endfor %}<th class="text-end">Asaun</th></tr></thead>
+      <tbody>
+      {% for obj, cells in rows %}
+        <tr data-row>
+          {% for kind, val in cells %}
+            <td>{% if kind == 'img' %}<img src="{{ val }}" class="thumb" alt="Fotografia">{% else %}{{ val|truncatechars:60 }}{% endif %}</td>
+          {% endfor %}
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" href="{% url cfg.url_edit obj.pk %}"><i class="bi bi-pencil-square me-1"></i>Hadia</a>
+            <a class="btn btn-sm btn-outline-danger" href="{% url cfg.url_delete obj.pk %}"><i class="bi bi-trash me-1"></i>Hamoos</a>
+          </td>
+        </tr>
+      {% empty %}
+        <tr><td colspan="{{ headers|length|add:1 }}" class="text-center text-muted py-5">Seidauk iha dadus {{ cfg.singular }}. Klik "Hatama {{ cfg.singular|capfirst }}" atu hahú.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include 'portfolio/dashboard/_pagination.html' %}
+</div>
+{% endblock %}

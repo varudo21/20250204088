@@ -1,0 +1,46 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Abilidade{% endblock %}
+{% block content %}
+{% include 'portfolio/_page_header.html' with eyebrow='Abilidade' heading='Abilidade no Teknolojia' subheading='Ferramenta ne\'ebé ha\'u uza loron-loron atu harii sistema.' %}
+{% if groups %}
+<div class="row g-3 mb-3">
+  <div class="col-lg-4 reveal">
+    <div class="card panel h-100"><div class="card-body text-center">
+      <h2 class="panel-title text-start"><i class="bi bi-pie-chart-fill me-2"></i>Nivel Mediu</h2>
+      <svg viewBox="0 0 140 140" class="donut my-3">
+        <circle cx="70" cy="70" r="52" class="d-track"/>
+        <circle cx="70" cy="70" r="52" class="d-seg m" style="--len:{{ donut_len }};--c:{{ donut_c }};--off:0"/>
+        <text x="70" y="68" text-anchor="middle" class="d-num">{{ average }}%</text>
+        <text x="70" y="86" text-anchor="middle" class="d-lbl">{{ skills_count }} abilidade</text>
+      </svg>
+    </div></div>
+  </div>
+  <div class="col-lg-8 reveal" style="--d:100ms">
+    <div class="card panel h-100"><div class="card-body">
+      <h2 class="panel-title"><i class="bi bi-bar-chart-fill me-2"></i>Abilidade Ki'ik-Ki'ik</h2>
+      {% for g in groups %}
+      <div class="mb-3">
+        <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">{{ g.label }}</span><span class="text-muted">{{ g.skills|length }} abilidade</span></div>
+        <div class="progress prog"><div class="progress-bar" style="--w:{{ g.avg }}%"></div></div>
+      </div>
+      {% endfor %}
+    </div></div>
+  </div>
+</div>
+<div class="row g-3">
+  {% for g in groups %}
+  <div class="col-lg-6 reveal" style="--d:{{ forloop.counter0 }}00ms">
+    <div class="card panel h-100"><div class="card-body p-4">
+      <h2 class="panel-title cat-title">{{ g.label }}<span class="cat-count">{{ g.skills|length }}</span></h2>
+      {% for skill in g.skills %}
+      <div class="skill-row">
+        <div class="nm"><i class="bi {{ skill.icon }}"></i>{{ skill.name }}<span class="pc">{{ skill.level }}%</span></div>
+        <div class="progress prog" role="progressbar" aria-label="Nivel {{ skill.name }}" aria-valuenow="{{ skill.level }}" aria-valuemin="0" aria-valuemax="100"><div class="progress-bar" style="--w:{{ skill.level }}%"></div></div>
+      </div>
+      {% endfor %}
+    </div></div>
+  </div>
+  {% endfor %}
+</div>
+{% else %}<p class="empty">Seidauk iha abilidade. Hatama iha painel administrasaun.</p>{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block title %}Edukasaun{% endblock %}
+{% block content %}
+{% include 'portfolio/_page_header.html' with eyebrow='Edukasaun' heading='Dalan Estudu' subheading='Eskola no universidade ne\'ebé ha\'u hala\'o to\'o agora.' %}
+<div class="timeline" style="max-width:860px">
+  {% for edu in educations %}
+  <div class="tl-item reveal"><div class="card panel tl-card d-flex flex-row gap-3 align-items-start">
+    {% if 'UNTL' in edu.institution %}<img class="tl-logo" src="{% static 'images/untl.png' %}" alt="Logo UNTL">{% endif %}
+    <div>
+      <span class="tl-date">{{ edu.start_year }} - {% if edu.end_year %}{{ edu.end_year }}{% else %}Agora{% endif %}</span>
+      <h3>{{ edu.institution }}</h3>
+      <div class="org">{{ edu.level }}, {{ edu.field_of_study }}</div>
+      {% if edu.description %}<p>{{ edu.description }}</p>{% endif %}
+    </div>
+  </div></div>
+  {% empty %}<p class="empty">Seidauk iha dadus edukasaun. Hatama iha painel administrasaun.</p>{% endfor %}
+</div>
+{% endblock %}

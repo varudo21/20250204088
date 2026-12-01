@@ -1,0 +1,34 @@
+{% extends 'portfolio/dashboard/base_dashboard.html' %}
+{% block content %}
+<div class="panel">
+  <div class="panel-head">
+    <h2><i class="bi bi-envelope me-2"></i>Mensajen husi visitante</h2>
+    <div class="d-flex gap-2 align-items-center"><input type="search" id="tableSearch" class="form-control form-control-sm table-search" placeholder="Buka mensajen..." aria-label="Buka mensajen"><div class="btn-group btn-group-sm">
+      <a href="{% url 'painel_mensajen' %}" class="btn {% if not filtru %}btn-primary{% else %}btn-outline-primary{% endif %}">Hotu</a>
+      <a href="{% url 'painel_mensajen' %}?filtru=foun" class="btn {% if filtru == 'foun' %}btn-primary{% else %}btn-outline-primary{% endif %}">Seidauk lee</a>
+    </div></div>
+  </div>
+  <div class="table-responsive">
+    <table class="table align-middle table-hover mb-0">
+      <thead><tr><th>Status</th><th>Naran</th><th>Email</th><th>Assuntu</th><th>Data</th><th class="text-end">Asaun</th></tr></thead>
+      <tbody>
+      {% for m in object_list %}
+        <tr data-row class="{% if not m.is_read %}fw-semibold{% endif %}">
+          <td>{% if m.is_read %}<span class="badge text-bg-secondary">Ona lee</span>{% else %}<span class="badge text-bg-primary">Foun</span>{% endif %}</td>
+          <td>{{ m.visitor_name }}</td><td>{{ m.visitor_email }}</td><td>{{ m.subject|truncatechars:40 }}</td><td>{{ m.sent_at|date:"d/m/Y H:i" }}</td>
+          <td class="text-end text-nowrap">
+            <a class="btn btn-sm btn-outline-primary" href="{% url 'painel_mensajen_detallu' m.pk %}"><i class="bi bi-eye me-1"></i>Lee</a>
+            {% if not m.is_read %}
+            <form method="post" action="{% url 'painel_mensajen_lee' m.pk %}" class="d-inline">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}">
+              <button class="btn btn-sm btn-outline-success" type="submit"><i class="bi bi-check2-all me-1"></i>Marka lee</button></form>
+            {% endif %}
+            <a class="btn btn-sm btn-outline-danger" href="{% url 'painel_mensajen_hamoos' m.pk %}"><i class="bi bi-trash me-1"></i>Hamoos</a>
+          </td>
+        </tr>
+      {% empty %}<tr><td colspan="6" class="text-center text-muted py-5">{% if filtru == 'foun' %}La iha mensajen foun.{% else %}Seidauk iha mensajen husi visitante.{% endif %}</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% include 'portfolio/dashboard/_pagination.html' %}
+</div>
+{% endblock %}

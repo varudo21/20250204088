@@ -1,0 +1,14 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Esperiénsia Servisu{% endblock %}
+{% block content %}
+{% include 'portfolio/_page_header.html' with eyebrow='Esperiénsia' heading='Esperiénsia Servisu' subheading='Fatin ne\'ebé ha\'u servisu no buat ne\'ebé ha\'u aprende.' %}
+<div class="timeline" style="max-width:860px">
+  {% for exp in experiences %}
+  <div class="tl-item reveal"><div class="card panel tl-card">
+    <span class="tl-date">{{ exp.start_date|date:"m/Y" }} - {% if exp.end_date %}{{ exp.end_date|date:"m/Y" }}{% else %}Agora{% endif %}</span>
+    <h3>{{ exp.position }}</h3><div class="org">{{ exp.institution }}</div>
+    {% if exp.description %}<p>{{ exp.description }}</p>{% endif %}
+  </div></div>
+  {% empty %}<p class="empty">Seidauk iha esperiénsia servisu.</p>{% endfor %}
+</div>
+{% endblock %}

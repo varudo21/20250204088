@@ -1,0 +1,97 @@
+{% extends 'portfolio/dashboard/base_dashboard.html' %}
+{% block content %}
+<section class="welcome">
+  <div class="d-flex align-items-center gap-3 flex-wrap">
+    {% if profile and profile.photo %}<img class="avatar-lg d-none d-sm-block" src="{{ profile.photo.url }}" alt="">{% endif %}
+    <div class="me-auto" style="position:relative;z-index:1">
+      <h2>Dia diak, {% if profile %}{{ profile.full_name }}{% else %}{{ request.user.get_username }}{% endif %}!</h2>
+      <p>{% if unread_total %}Ita iha <strong>{{ unread_total }}</strong> mensajen foun ne'ebé seidauk lee.{% else %}La iha mensajen foun. Hotu-hotu hanesan ho loloos.{% endif %}</p>
+    </div>
+    <div class="d-flex gap-2 flex-wrap">
+      <a href="{% url 'painel_projetu_foun' %}" class="btn btn-light btn-sm"><i class="bi bi-plus-lg me-1"></i>Projetu foun</a>
+      <a href="{% url 'painel_mensajen' %}" class="btn btn-outline-light btn-sm"><i class="bi bi-envelope me-1"></i>Mensajen</a>
+    </div>
+  </div>
+</section>
+
+<div class="row g-3 mb-4">
+  {% for label, count, icon, url in stats %}
+  <div class="col-sm-6 col-xl-3">
+    <a href="{% url url %}" class="stat-card {% cycle 'tone-0' 'tone-1' 'tone-2' 'tone-3' 'tone-4' %}">
+      <div><div class="stat-label">{{ label }}</div><div class="stat-value" data-count="{{ count }}">{{ count }}</div></div>
+      <span class="stat-icon"><i class="bi {{ icon }}"></i></span>
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+<div class="row g-3">
+  <div class="col-xl-8">
+    <div class="panel h-100">
+      <div class="panel-head"><h2>Mensajen iha loron 7 ikus</h2><a href="{% url 'painel_mensajen' %}" class="small">Haree hotu</a></div>
+      <div class="panel-body">
+        <div class="bars" role="img" aria-label="Gráfiku mensajen loron 7 ikus">
+          {% for b in week_bars %}
+          <div class="bar-col"><b>{{ b.count }}</b><div class="bar {% if not b.count %}zero{% endif %}" style="--h:{{ b.pct }}%;animation-delay:{{ forloop.counter0 }}00ms"></div><span>{{ b.label }}</span></div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-4">
+    <div class="panel h-100">
+      <div class="panel-head"><h2>Abilidade tuir kategoria</h2></div>
+      <div class="panel-body">
+        <div class="donut" style="background:{{ donut_css }}"><span class="donut-num">{{ skills_total }}</span></div>
+        <ul class="legend">
+          {% for l in donut_legend %}<li><i style="background:{{ l.color }}"></i>{{ l.label }}<b>{{ l.count }}</b></li>{% empty %}<li class="text-muted">Seidauk iha abilidade.</li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-xl-5">
+    <div class="panel h-100">
+      <div class="panel-head"><h2>Abilidade as liu</h2><a href="{% url 'painel_abilidade' %}" class="small">Jere</a></div>
+      <div class="panel-body">
+        {% for s in top_skills %}
+        <div class="skill-row"><div class="top"><span><i class="bi {{ s.icon }} me-2 text-muted"></i>{{ s.name }}</span><span>{{ s.level }}%</span></div>
+          <div class="progress"><div class="progress-bar" style="--w:{{ s.level }}%"></div></div></div>
+        {% empty %}<p class="text-muted mb-0">Seidauk iha abilidade.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+  <div class="col-xl-7">
+    <div class="panel h-100">
+      <div class="panel-head"><h2>Mensajen ikus</h2><a href="{% url 'painel_mensajen' %}" class="small">Haree hotu</a></div>
+      <div class="table-responsive">
+        <table class="table align-middle">
+          <thead><tr><th>Naran</th><th>Assuntu</th><th>Data</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+          {% for m in latest_messages %}
+            <tr class="{% if not m.is_read %}fw-semibold{% endif %}">
+              <td>{{ m.visitor_name }}</td><td>{{ m.subject|truncatechars:34 }}</td><td>{{ m.sent_at|date:"d/m/Y H:i" }}</td>
+              <td>{% if m.is_read %}<span class="badge text-bg-secondary">Ona lee</span>{% else %}<span class="badge text-bg-primary">Foun</span>{% endif %}</td>
+              <td class="text-end"><a class="btn btn-sm btn-outline-primary" href="{% url 'painel_mensajen_detallu' m.pk %}">Lee</a></td>
+            </tr>
+          {% empty %}<tr><td colspan="5" class="text-center text-muted py-4">Seidauk iha mensajen husi visitante.</td></tr>{% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-12">
+    <div class="panel">
+      <div class="panel-head"><h2>Projetu foun sira</h2><a href="{% url 'painel_projetu' %}" class="small">Jere projetu</a></div>
+      {% for p in latest_projects %}
+      <a class="proj-item" href="{% url 'painel_projetu_hadia' p.pk %}">
+        {% if p.image %}<img class="thumb" src="{{ p.image.url }}" alt="">{% else %}<span class="thumb d-grid" style="place-items:center;color:#8a93b8"><i class="bi bi-kanban"></i></span>{% endif %}
+        <div><div class="t">{{ p.name }}</div><small>{{ p.technologies }}</small></div>
+        <small class="ms-auto">{{ p.created_at|date:"d/m/Y" }}</small>
+      </a>
+      {% empty %}<div class="panel-body text-muted">Seidauk iha projetu. Klik "Projetu foun" atu hahú.</div>{% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

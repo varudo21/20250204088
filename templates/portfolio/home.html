@@ -1,0 +1,116 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block content %}
+<section class="hero reveal">
+  <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  <div class="row align-items-center g-4 position-relative">
+    <div class="col-lg-7">
+      {% if site_profile %}
+        <div class="hero-top">
+          <span class="hero-tag"><i class="bi bi-stars me-1"></i>Portofóliu Pessoál</span>
+          {% if site_profile.available %}<span class="status-pill"><span class="status-dot"></span>Disponível ba servisu</span>{% endif %}
+        </div>
+        <p class="hero-hello">Bondia! Ha'u mak</p>
+        <h1 class="hero-title"><span class="grad-text">{{ site_profile.full_name }}</span></h1>
+        <p class="hero-sub">Ha'u mak <span id="typed" class="typed" data-roles="{{ site_profile.role_list|join:'|' }}">{{ site_profile.title }}</span><span class="caret">|</span></p>
+        <p class="hero-intro">{{ site_profile.short_intro }}</p>
+        {% if skills %}<div class="pills">{% for skill in skills %}<span class="tech-pill">{{ skill.name }}</span>{% endfor %}</div>{% endif %}
+      {% else %}
+        <h1 class="hero-title"><span class="grad-text">Portofóliu Pessoál</span></h1>
+        <p class="hero-intro">Perfil seidauk hatama. Tama iha <a class="text-white" href="{% url 'painel_login' %}">painel administrasaun</a> atu hatama dadus.</p>
+      {% endif %}
+      <div class="d-flex flex-wrap gap-2 mt-4">
+        <a href="{% url 'projetu' %}" class="btn btn-light btn-lg ripple"><i class="bi bi-kanban me-2"></i>Haree Servisu</a>
+        <a href="{% url 'kontaktu' %}" class="btn btn-outline-light btn-lg ripple"><i class="bi bi-chat-dots me-2"></i>Ko'alia Ba Ha'u</a>
+        {% if site_profile.cv_file %}<a href="{{ site_profile.cv_file.url }}" class="btn btn-sun btn-lg ripple" download><i class="bi bi-download me-2"></i>Download CV</a>{% endif %}
+      </div>
+      <div class="hero-social">{% include 'portfolio/_social.html' %}</div>
+    </div>
+    <div class="col-lg-5 text-center">
+      <div class="hero-photo">
+        <div class="ring r1"></div><div class="ring r2"></div>
+        <div class="photo-frame float"><img src="{% if site_profile.photo %}{{ site_profile.photo.url }}{% else %}{% static 'images/profile.jpg' %}{% endif %}" alt="Fotografia {{ site_profile.full_name|default:'perfil' }}"></div>
+        <span class="chip-float cf-1 float-2"><i class="bi bi-code-slash"></i>{{ skills.0.name|default:"Developer" }}</span>
+        <span class="chip-float cf-2 float"><i class="bi bi-kanban-fill"></i>{{ projects_count }} Projetu</span>
+        <span class="chip-float cf-3 float-2"><i class="bi bi-patch-check-fill"></i>{{ certificates_count }} Sertifikadu</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="row g-3 my-3">
+  {% for lbl, n, ic, cl in stat_cards %}
+  <div class="col-6 col-lg-3 reveal" style="--d:{{ forloop.counter0 }}00ms"><div class="card stat {{ cl }} h-100"><div class="card-body d-flex align-items-center gap-3">
+    <div class="stat-icon"><i class="bi {{ ic }}"></i></div>
+    <div><div class="stat-n" data-count="{{ n }}">0</div><div class="text-muted small">{{ lbl }}</div></div>
+  </div></div></div>
+  {% endfor %}
+</div>
+
+{% if services %}
+<section class="block">
+  <div class="section-head reveal"><div><span class="eyebrow">Saida mak ha'u halo</span><h2>Servisu ne'ebé Ha'u Oferese</h2></div><a class="lnk" href="{% url 'kona_ba_hau' %}">Kona-ba ha'u &rarr;</a></div>
+  <div class="row g-3 justify-content-center">
+    {% for s in services %}
+    <div class="col-md-6 col-xl-3 reveal" style="--d:{{ forloop.counter0 }}00ms"><div class="card panel svc"><div class="feat-icon"><i class="bi {{ s.icon }}"></i></div><h3>{{ s.title }}</h3><p>{{ s.description|truncatechars:140 }}</p></div></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<section class="block">
+  <div class="section-head reveal"><div><span class="eyebrow">Abilidade</span><h2>Teknolojia Prinsipál</h2></div><a class="lnk" href="{% url 'abilidade' %}">Haree hotu &rarr;</a></div>
+  <div class="row g-3">
+    {% for skill in skills %}
+    <div class="col-6 col-md-4 col-lg-2 reveal" style="--d:{{ forloop.counter0 }}00ms"><div class="card panel skill-tile"><div class="skill-ico"><i class="bi {{ skill.icon }}"></i></div><div class="fw-bold text-truncate" style="color:var(--navy)">{{ skill.name }}</div><div class="pct">{{ skill.level }}%</div></div></div>
+    {% empty %}<div class="col-12"><p class="empty">Seidauk iha abilidade. Hatama iha painel administrasaun.</p></div>{% endfor %}
+  </div>
+</section>
+
+<section class="block">
+  <div class="section-head reveal"><div><span class="eyebrow">Projetu</span><h2>Servisu Foun</h2></div><a class="lnk" href="{% url 'projetu' %}">Haree projetu hotu &rarr;</a></div>
+  <div class="row g-3">
+    {% for project in projects %}{% include 'portfolio/_project_card.html' %}
+    {% empty %}<div class="col-12"><p class="empty">Seidauk iha projetu. Hatama iha painel administrasaun.</p></div>{% endfor %}
+  </div>
+</section>
+
+{% if educations or experiences %}
+<section class="block">
+  <div class="row g-4">
+    <div class="col-lg-6 reveal">
+      <div class="section-head"><div><span class="eyebrow">Edukasaun</span><h2>Dalan Estudu</h2></div><a class="lnk" href="{% url 'edukasaun' %}">Hotu &rarr;</a></div>
+      <div class="timeline">
+        {% for edu in educations %}
+        <div class="tl-item"><div class="card panel tl-card"><span class="tl-date">{{ edu.start_year }} - {% if edu.end_year %}{{ edu.end_year }}{% else %}Agora{% endif %}</span><h3>{{ edu.level }}, {{ edu.field_of_study }}</h3><div class="org">{{ edu.institution }}</div></div></div>
+        {% empty %}<p class="empty">Seidauk iha dadus.</p>{% endfor %}
+      </div>
+    </div>
+    <div class="col-lg-6 reveal" style="--d:120ms">
+      <div class="section-head"><div><span class="eyebrow">Esperiénsia</span><h2>Servisu</h2></div><a class="lnk" href="{% url 'esperiensia' %}">Hotu &rarr;</a></div>
+      <div class="timeline">
+        {% for exp in experiences %}
+        <div class="tl-item"><div class="card panel tl-card"><span class="tl-date">{{ exp.start_date|date:"m/Y" }} - {% if exp.end_date %}{{ exp.end_date|date:"m/Y" }}{% else %}Agora{% endif %}</span><h3>{{ exp.position }}</h3><div class="org">{{ exp.institution }}</div></div></div>
+        {% empty %}<p class="empty">Seidauk iha dadus.</p>{% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{% if certificates %}
+<section class="block">
+  <div class="section-head reveal"><div><span class="eyebrow">Sertifikadu</span><h2>Sertifikasaun</h2></div><a class="lnk" href="{% url 'sertifikadu' %}">Haree hotu &rarr;</a></div>
+  <div class="row g-3">{% for cert in certificates %}{% include 'portfolio/_cert_card.html' %}{% endfor %}</div>
+</section>
+{% endif %}
+
+<section class="block">
+  <div class="cta-box reveal">
+    <span class="blob b1"></span><span class="blob b2"></span>
+    <h2>Iha ideia ida atu halo hamutuk?</h2>
+    <p>Haruka mensajen mai ha'u no ami bele ko'alia kona-ba ita nia projetu.</p>
+    <a href="{% url 'kontaktu' %}" class="btn btn-sun btn-lg ripple"><i class="bi bi-send me-2"></i>Contact Me</a>
+  </div>
+</section>
+{% endblock %}

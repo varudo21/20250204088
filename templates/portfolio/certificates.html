@@ -1,0 +1,9 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Sertifikadu{% endblock %}
+{% block content %}
+{% include 'portfolio/_page_header.html' with eyebrow='Sertifikadu' heading='Sertifikadu no Kursu' subheading='Kursu, treinamentu no sertifikasaun ne\'ebé ha\'u konsege.' %}
+<div class="row g-3">
+  {% for cert in certificates %}{% include 'portfolio/_cert_card.html' %}
+  {% empty %}<div class="col-12"><p class="empty">Seidauk iha sertifikadu. Hatama iha painel administrasaun.</p></div>{% endfor %}
+</div>
+{% endblock %}

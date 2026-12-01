@@ -1,0 +1,15 @@
+{% load static %}
+<div class="col-md-6 col-lg-4 proj-col reveal" data-tech="{{ project.tech_list|join:'|' }}" style="--d:{{ forloop.counter0|add:0 }}0ms">
+  <article class="card panel proj">
+    <div class="proj-img"><img src="{% if project.image %}{{ project.image.url }}{% else %}{% static 'images/projetu.svg' %}{% endif %}" alt="Fotografia projetu {{ project.name }}" loading="lazy"></div>
+    <div class="proj-body">
+      <h3>{{ project.name }}</h3>
+      <p>{{ project.description|truncatechars:130 }}</p>
+      <div class="mb-3">{% for tech in project.tech_list %}<span class="badge-tech">{{ tech }}</span>{% endfor %}</div>
+      <div class="mt-auto d-flex gap-2 flex-wrap">
+        {% if project.github_url %}<a class="btn btn-soft-primary btn-sm" href="{{ project.github_url }}" target="_blank" rel="noopener"><i class="bi bi-github me-1"></i>GitHub</a>{% endif %}
+        {% if project.website_url %}<a class="btn btn-brand btn-sm" href="{{ project.website_url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Haree website</a>{% endif %}
+      </div>
+    </div>
+  </article>
+</div>

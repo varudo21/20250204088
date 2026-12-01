@@ -1,0 +1,6 @@
+Django>=5.2,<6.0
+# mysqlclient>=2.2   # Hasai "#" se uza MySQL (DB_ENGINE=mysql)
+Pillow>=10.0
+python-decouple>=3.8
+whitenoise>=6.6
+gunicorn>=22.0

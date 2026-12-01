@@ -1,0 +1,10 @@
+<div class="col-md-6 col-lg-4 reveal" style="--d:{{ forloop.counter0 }}00ms">
+  <article class="card panel cert">
+    <div class="cert-img">{% if cert.image %}<img src="{{ cert.image.url }}" alt="Sertifikadu {{ cert.title }}" loading="lazy">{% else %}<i class="bi bi-award-fill"></i>{% endif %}</div>
+    <div class="cert-body">
+      <h3>{{ cert.title }}</h3>
+      <div class="meta"><i class="bi bi-building me-1"></i>{{ cert.issuer }} &middot; {{ cert.year }}</div>
+      {% if cert.url %}<a class="btn btn-soft-primary btn-sm mt-3" href="{{ cert.url }}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right me-1"></i>Verifika</a>{% endif %}
+    </div>
+  </article>
+</div>

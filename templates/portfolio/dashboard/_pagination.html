@@ -1,0 +1,9 @@
+{% if is_paginated %}
+<nav class="p-3 border-top d-flex justify-content-between align-items-center" aria-label="Pájina">
+  <span class="small text-muted">Pájina {{ page_obj.number }} husi {{ paginator.num_pages }}</span>
+  <div class="btn-group">
+    {% if page_obj.has_previous %}<a class="btn btn-sm btn-outline-secondary" href="?{% if filtru %}filtru={{ filtru }}&{% endif %}page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+    {% if page_obj.has_next %}<a class="btn btn-sm btn-outline-secondary" href="?{% if filtru %}filtru={{ filtru }}&{% endif %}page={{ page_obj.next_page_number }}">Tuirmai</a>{% endif %}
+  </div>
+</nav>
+{% endif %}

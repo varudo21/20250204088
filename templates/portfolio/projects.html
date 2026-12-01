@@ -1,0 +1,15 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Projetu{% endblock %}
+{% block content %}
+{% include 'portfolio/_page_header.html' with eyebrow='Projetu' heading='Projetu sira' subheading='Servisu ne\'ebé ha\'u halo no hakbiit.' %}
+{% if techs %}
+<div class="chips reveal">
+  <button type="button" class="chip on" data-tech="hotu">Hotu</button>
+  {% for t in techs %}<button type="button" class="chip" data-tech="{{ t }}">{{ t }}</button>{% endfor %}
+</div>
+{% endif %}
+<div class="row g-3">
+  {% for project in projects %}{% include 'portfolio/_project_card.html' %}
+  {% empty %}<div class="col-12"><p class="empty">Seidauk iha projetu. Hatama iha painel administrasaun.</p></div>{% endfor %}
+</div>
+{% endblock %}

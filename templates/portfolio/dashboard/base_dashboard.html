@@ -1,0 +1,90 @@
+{% load static %}<!DOCTYPE html>
+<html lang="tet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title|default:"Painel" }} | Painel Administrasaun</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#3b4a82">
+  <link rel="icon" href="{% static 'images/profile.jpg' %}">
+  <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/icons/bootstrap-icons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/dashboard.css' %}" rel="stylesheet">
+</head>
+<body>
+{% with name=request.resolver_match.url_name %}
+<aside class="sidebar" id="sidebar">
+  <a class="sidebar-brand" href="{% url 'painel_index' %}">
+    <span class="mark"><i class="bi bi-grid-1x2-fill"></i></span>
+    <span class="txt">Painel <span class="tag">Django</span></span>
+  </a>
+  <div class="sidebar-scroll">
+    <div class="menu-title">Menu</div>
+    <nav class="sidebar-nav">
+      <a href="{% url 'painel_index' %}" class="{% if name == 'painel_index' %}active{% endif %}"><i class="bi bi-speedometer2"></i><span>Painel Prinsipál</span></a>
+    </nav>
+    <div class="menu-title">Kontéudu portofóliu</div>
+    <nav class="sidebar-nav">
+      <a href="{% url 'painel_perfil' %}" class="{% if 'perfil' in name %}active{% endif %}"><i class="bi bi-person-badge"></i><span>Perfil</span></a>
+      <a href="{% url 'painel_edukasaun' %}" class="{% if 'edukasaun' in name %}active{% endif %}"><i class="bi bi-mortarboard"></i><span>Edukasaun</span></a>
+      <a href="{% url 'painel_servisu' %}" class="{% if 'servisu' in name %}active{% endif %}"><i class="bi bi-grid-1x2"></i><span>Servisu</span></a>
+      <a href="{% url 'painel_abilidade' %}" class="{% if 'abilidade' in name %}active{% endif %}"><i class="bi bi-lightning-charge"></i><span>Abilidade</span></a>
+      <a href="{% url 'painel_projetu' %}" class="{% if 'projetu' in name %}active{% endif %}"><i class="bi bi-kanban"></i><span>Projetu</span></a>
+      <a href="{% url 'painel_sertifikadu' %}" class="{% if 'sertifikadu' in name %}active{% endif %}"><i class="bi bi-award"></i><span>Sertifikadu</span></a>
+      <a href="{% url 'painel_esperiensia' %}" class="{% if 'esperiensia' in name %}active{% endif %}"><i class="bi bi-briefcase"></i><span>Esperiénsia</span></a>
+    </nav>
+    <div class="menu-title">Komunikasaun</div>
+    <nav class="sidebar-nav">
+      <a href="{% url 'painel_mensajen' %}" class="{% if 'mensajen' in name %}active{% endif %}"><i class="bi bi-envelope"></i><span>Mensajen</span>{% if unread_count %}<em class="badge-count" style="font-style:normal">{{ unread_count }}</em>{% endif %}</a>
+    </nav>
+    <div class="menu-title">Sistema</div>
+    <nav class="sidebar-nav">
+      <a href="{% url 'inisiu' %}" target="_blank" rel="noopener"><i class="bi bi-box-arrow-up-right"></i><span>Haree Website</span></a>
+      <a href="/admin/" target="_blank" rel="noopener"><i class="bi bi-shield-lock"></i><span>Admin Django</span></a>
+    </nav>
+  </div>
+</aside>
+<div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+<div class="content-wrap">
+  <header class="topbar">
+    <button class="icon-btn" id="sidebarToggle" type="button" aria-label="Habai/Loke menu"><i class="bi bi-list"></i></button>
+    <div class="top-title d-none d-md-flex"><span class="ico"><i class="bi bi-grid-1x2-fill"></i></span>Painel Administrasaun</div>
+    <div class="ms-auto d-flex align-items-center gap-1 gap-md-2">
+      <a href="{% url 'inisiu' %}" target="_blank" rel="noopener" class="btn btn-sm btn-primary d-none d-sm-inline-flex align-items-center"><i class="bi bi-globe2 me-1"></i>Haree Website</a>
+      <a href="{% url 'painel_mensajen' %}?filtru=foun" class="icon-btn" aria-label="Mensajen foun"><i class="bi bi-bell"></i>{% if unread_count %}<span class="dot">{{ unread_count }}</span>{% endif %}</a>
+      <div class="dropdown">
+        <button class="user-btn" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+          {% if site_profile and site_profile.photo %}<img class="avatar" src="{{ site_profile.photo.url }}" alt="">{% else %}<span class="avatar">{{ request.user.get_username|slice:":1"|upper }}</span>{% endif %}
+          <span class="d-none d-md-block"><strong>{{ request.user.get_username }}</strong><small>Administradór</small></span>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          <li><a class="dropdown-item" href="{% url 'painel_perfil' %}"><i class="bi bi-person me-2"></i>Perfil</a></li>
+          <li><a class="dropdown-item" href="{% url 'inisiu' %}" target="_blank" rel="noopener"><i class="bi bi-globe2 me-2"></i>Haree Website</a></li>
+          <li><hr class="dropdown-divider"></li>
+          <li><form method="post" action="{% url 'painel_logout' %}">{% csrf_token %}<button class="dropdown-item text-danger" type="submit"><i class="bi bi-box-arrow-right me-2"></i>Sai (Logout)</button></form></li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <main class="content">
+    <div class="page-head">
+      <h1>{{ page_title|default:"Painel" }}</h1>
+      <nav class="crumbs" aria-label="breadcrumb"><a href="{% url 'painel_index' %}">Painel</a><i class="bi bi-chevron-right small"></i><span>{{ page_title|default:"Painel" }}</span></nav>
+    </div>
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="foot"><span>&copy; {% now "Y" %} Portofóliu Pessoál</span><span>Django &middot; Painel Administrasaun</span></footer>
+</div>
+
+<div class="toasts" aria-live="polite">
+  {% for message in messages %}
+  <div class="toast-msg {{ message.tags }}"><i class="bi bi-{% if message.tags == 'error' %}x-octagon-fill{% elif message.tags == 'info' %}info-circle-fill{% else %}check-circle-fill{% endif %}"></i><div>{{ message }}</div></div>
+  {% endfor %}
+</div>
+{% endwith %}
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}" defer></script>
+<script src="{% static 'js/dashboard.js' %}" defer></script>
+</body>
+</html>

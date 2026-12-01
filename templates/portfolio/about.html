@@ -1,0 +1,44 @@
+{% extends 'portfolio/base.html' %}
+{% load static %}
+{% block title %}Kona-ba Hau{% endblock %}
+{% block content %}
+{% include 'portfolio/_page_header.html' with eyebrow='Kona-ba Hau' heading='Hatene di\'ak liu kona-ba ha\'u' subheading='Ha\'u nia istória, abilidade no buat ne\'ebé ha\'u gosta halo.' %}
+{% if site_profile %}
+<div class="row g-4 g-lg-5 align-items-start">
+  <div class="col-lg-4 text-center reveal">
+    <img class="about-photo" src="{% if site_profile.photo %}{{ site_profile.photo.url }}{% else %}{% static 'images/profile.jpg' %}{% endif %}" alt="Fotografia {{ site_profile.full_name }}">
+    <h2 class="h4 fw-bold mt-4 mb-1" style="color:var(--navy)">{{ site_profile.full_name }}</h2>
+    <p class="text-muted mb-3">{{ site_profile.title }}</p>
+    <div class="hero-social on-light justify-content-center" style="margin:0">{% include 'portfolio/_social.html' %}</div>
+  </div>
+  <div class="col-lg-8 reveal" style="--d:100ms">
+    <div class="card panel"><div class="card-body p-4">
+      <h2 class="panel-title"><i class="bi bi-person-lines-fill me-2"></i>Biografia</h2>
+      <div class="bio">{{ site_profile.biography|linebreaks }}</div>
+    </div></div>
+    <div class="row g-3 mt-1">
+      {% if site_profile.birth_date or site_profile.birth_place %}
+      <div class="col-md-6"><div class="info-item"><i class="bi bi-calendar-heart"></i><div><small>Moris</small>{{ site_profile.birth_place }}{% if site_profile.birth_place and site_profile.birth_date %}, {% endif %}{{ site_profile.birth_date|date:"d/m/Y" }}</div></div></div>
+      {% endif %}
+      <div class="col-md-6"><div class="info-item"><i class="bi bi-envelope"></i><div><small>Email</small><a href="mailto:{{ site_profile.email }}">{{ site_profile.email }}</a></div></div></div>
+      <div class="col-md-6"><div class="info-item"><i class="bi bi-telephone"></i><div><small>Nú. telefone</small>{{ site_profile.phone }}</div></div></div>
+      <div class="col-md-6"><div class="info-item"><i class="bi bi-geo-alt"></i><div><small>Hela fatin</small>{{ site_profile.address }}</div></div></div>
+    </div>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      <a href="{% url 'kontaktu' %}" class="btn btn-brand ripple"><i class="bi bi-chat-dots me-2"></i>Contact Me</a>
+      {% if site_profile.cv_file %}<a href="{{ site_profile.cv_file.url }}" class="btn btn-soft-primary ripple" download><i class="bi bi-download me-2"></i>Download CV</a>{% endif %}
+    </div>
+  </div>
+</div>
+{% if services %}
+<section class="block">
+  <div class="section-head reveal"><div><span class="eyebrow">Servisu</span><h2>Saida mak Ha'u Halo</h2></div></div>
+  <div class="row g-3 justify-content-center">
+    {% for s in services %}
+    <div class="col-md-6 col-xl-3 reveal" style="--d:{{ forloop.counter0 }}00ms"><div class="card panel svc"><div class="feat-icon"><i class="bi {{ s.icon }}"></i></div><h3>{{ s.title }}</h3><p>{{ s.description }}</p></div></div>
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+{% else %}<p class="empty">Perfil seidauk hatama. Hatama iha painel administrasaun.</p>{% endif %}
+{% endblock %}

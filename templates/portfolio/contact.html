@@ -1,0 +1,34 @@
+{% extends 'portfolio/base.html' %}
+{% block title %}Kontaktu{% endblock %}
+{% block content %}
+{% include 'portfolio/_page_header.html' with eyebrow='Kontaktu' heading='Ko\'alia Ba Ha\'u' subheading='Iha pergunta ka proposta? Haruka mensajen mai ha\'u.' %}
+<div class="form-shell reveal">
+  <aside class="form-side contact-side">
+    <span class="side-glow"></span>
+    <h2 class="h4 fw-bold position-relative">Informasaun Kontaktu</h2>
+    <p class="small opacity-75 position-relative mb-0">Ha'u sei hatán iha oras 24 nia laran.</p>
+    {% if site_profile %}
+    <div class="c-item"><i class="bi bi-envelope"></i><div><small>Email</small><a href="mailto:{{ site_profile.email }}">{{ site_profile.email }}</a></div></div>
+    <div class="c-item"><i class="bi bi-telephone"></i><div><small>Nú. telefone</small>{{ site_profile.phone }}</div></div>
+    <div class="c-item"><i class="bi bi-geo-alt"></i><div><small>Hela fatin</small>{{ site_profile.address }}</div></div>
+    <div class="hero-social">{% include 'portfolio/_social.html' %}</div>
+    {% else %}<p class="position-relative mt-3">Informasaun kontaktu seidauk hatama.</p>{% endif %}
+  </aside>
+  <div class="form-main">
+    <h2 class="h5 fw-bold mb-3" style="color:var(--navy)"><i class="bi bi-send me-2"></i>Haruka Mensajen</h2>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      <div class="hp-field" aria-hidden="true">{{ form.website }}</div>
+      {% for field in form.visible_fields %}{% if field.name != 'website' %}
+      <div class="mb-3">
+        <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+        {{ field }}
+        {% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+      </div>
+      {% endif %}{% endfor %}
+      {% for error in form.website.errors %}<div class="field-error">{{ error }}</div>{% endfor %}
+      <button type="submit" class="btn btn-brand btn-lg ripple"><i class="bi bi-send me-2"></i>Send Message</button>
+    </form>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends 'portfolio/dashboard/base_dashboard.html' %}
+{% block content %}
+<div class="panel">
+  <div class="panel-head">
+    <h2>{{ object.subject }}</h2>
+    {% if object.is_read %}<span class="badge text-bg-secondary">Lee Ona</span>{% else %}<span class="badge text-bg-primary">Foun</span>{% endif %}
+  </div>
+  <div class="p-4">
+    <dl class="row mb-4">
+      <dt class="col-sm-3">Husi</dt><dd class="col-sm-9">{{ object.visitor_name }}</dd>
+      <dt class="col-sm-3">Email</dt><dd class="col-sm-9"><a href="mailto:{{ object.visitor_email }}?subject=Re: {{ object.subject|urlencode }}">{{ object.visitor_email }}</a></dd>
+      <dt class="col-sm-3">Data haruka</dt><dd class="col-sm-9">{{ object.sent_at|date:"d/m/Y H:i" }}</dd>
+    </dl>
+    <div class="message-body">{{ object.message|linebreaks }}</div>
+    <div class="d-flex flex-wrap gap-2 mt-4">
+      {% if not object.is_read %}
+      <form method="post" action="{% url 'painel_mensajen_lee' object.pk %}">{% csrf_token %}
+        <button class="btn btn-success" type="submit"><i class="bi bi-check2-all me-1"></i>Marka nu'udar lee</button></form>
+      {% endif %}
+      <a class="btn btn-outline-primary" href="mailto:{{ object.visitor_email }}"><i class="bi bi-reply me-1"></i>Hatán</a>
+      <a class="btn btn-outline-danger" href="{% url 'painel_mensajen_hamoos' object.pk %}"><i class="bi bi-trash me-1"></i>Hamoos</a>
+      <a class="btn btn-outline-secondary ms-auto" href="{% url 'painel_mensajen' %}">Fila ba lista</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

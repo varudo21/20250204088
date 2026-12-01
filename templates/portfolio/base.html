@@ -1,0 +1,75 @@
+{% load static %}<!DOCTYPE html>
+<html lang="tet">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{% if site_profile %}{{ site_profile.full_name }}{% else %}Portofóliu Pessoál{% endif %}{% endblock %} | Portofóliu</title>
+  <meta name="description" content="{% if site_profile %}{{ site_profile.short_intro }}{% else %}Website portofóliu pessoál{% endif %}">
+  <meta name="theme-color" content="#0b1220">
+  <meta name="google" content="notranslate">
+  <link rel="icon" href="{% static 'images/profile.jpg' %}">
+  <link href="{% static 'vendor/bootstrap/bootstrap.min.css' %}" rel="stylesheet">
+  <link href="{% static 'vendor/icons/bootstrap-icons.min.css' %}" rel="stylesheet">
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+</head>
+<body>
+
+{% with n=request.resolver_match.url_name %}
+<nav class="navbar navbar-expand-xl navbar-dark app-nav sticky-top" id="mainNav">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="{% url 'inisiu' %}">
+      <span class="nav-mark">{% if site_profile %}{{ site_profile.initials }}{% else %}PP{% endif %}</span>
+      <span class="brand-text">
+        <strong>{% if site_profile %}{{ site_profile.full_name|truncatechars:26 }}{% else %}Portofóliu Pessoál{% endif %}</strong>
+        <small>{% if site_profile %}{{ site_profile.title|truncatechars:38 }}{% else %}Website pessoál{% endif %}</small>
+      </span>
+    </a>
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Habai menu"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto gap-xl-1 align-items-xl-center">
+        <li class="nav-item"><a class="nav-link {% if n == 'inisiu' %}active{% endif %}" href="{% url 'inisiu' %}"><i class="bi bi-house-door me-1"></i>Home</a></li>
+        <li class="nav-item"><a class="nav-link {% if n == 'kona_ba_hau' %}active{% endif %}" href="{% url 'kona_ba_hau' %}"><i class="bi bi-person me-1"></i>About Me</a></li>
+        <li class="nav-item"><a class="nav-link {% if n == 'edukasaun' %}active{% endif %}" href="{% url 'edukasaun' %}"><i class="bi bi-mortarboard me-1"></i>Education</a></li>
+        <li class="nav-item"><a class="nav-link {% if n == 'abilidade' %}active{% endif %}" href="{% url 'abilidade' %}"><i class="bi bi-lightning-charge me-1"></i>Skills</a></li>
+        <li class="nav-item"><a class="nav-link {% if n == 'projetu' %}active{% endif %}" href="{% url 'projetu' %}"><i class="bi bi-kanban me-1"></i>Projects</a></li>
+        <li class="nav-item"><a class="nav-link {% if n == 'esperiensia' %}active{% endif %}" href="{% url 'esperiensia' %}"><i class="bi bi-briefcase me-1"></i>Experience</a></li>
+        <li class="nav-item"><a class="nav-link {% if n == 'sertifikadu' %}active{% endif %}" href="{% url 'sertifikadu' %}"><i class="bi bi-award me-1"></i>Certificates</a></li>
+        <li class="nav-item ms-xl-2 mt-2 mt-xl-0"><a class="btn btn-nav ripple" href="{% url 'kontaktu' %}"><i class="bi bi-chat-dots me-1"></i>Contact</a></li>
+        <li class="nav-item ms-xl-1 mt-2 mt-xl-0">{% if user.is_authenticated %}<a class="btn btn-login-nav" href="{% url 'painel_index' %}"><i class="bi bi-speedometer2 me-1"></i>Dashboard</a>{% else %}<a class="btn btn-login-nav" href="{% url 'painel_login' %}"><i class="bi bi-box-arrow-in-right me-1"></i>Login</a>{% endif %}</li>
+      </ul>
+    </div>
+  </div>
+</nav>
+{% endwith %}
+
+<main class="container py-4 py-lg-5 page-enter">
+  {% for message in messages %}
+  <div class="alert alert-{% if message.tags == 'error' %}danger{% else %}{{ message.tags|default:'info' }}{% endif %} alert-dismissible fade show shadow-sm flash-msg d-flex align-items-center" role="alert">
+    <i class="bi bi-{% if message.tags == 'error' %}x-octagon-fill{% else %}check-circle-fill{% endif %} me-2 fs-5"></i><div>{{ message }}</div>
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Taka"></button>
+  </div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="app-footer">
+  <div class="container py-4 d-flex flex-column flex-md-row align-items-center justify-content-between gap-3">
+    <div class="text-center text-md-start">
+      <strong>{% if site_profile %}{{ site_profile.full_name }}{% else %}Portofóliu Pessoál{% endif %}</strong>
+      <div class="footer-nav mt-1">
+        <a href="{% url 'kona_ba_hau' %}">About</a><a href="{% url 'projetu' %}">Projects</a><a href="{% url 'abilidade' %}">Skills</a><a href="{% url 'kontaktu' %}">Contact</a>
+        {% if user.is_authenticated %}<a href="{% url 'painel_index' %}"><i class="bi bi-speedometer2 me-1"></i>Painel</a>{% else %}<a href="{% url 'painel_login' %}"><i class="bi bi-box-arrow-in-right me-1"></i>Login Admin</a>{% endif %}
+      </div>
+    </div>
+    <div class="d-flex flex-column align-items-center align-items-md-end gap-2">
+      <div class="hero-social" style="margin:0">{% include 'portfolio/_social.html' %}</div>
+      <div class="small opacity-75">&copy; {% now "Y" %} {% if site_profile %}{{ site_profile.full_name }}{% else %}Portofóliu{% endif %} &middot; Django &amp; MySQL</div>
+    </div>
+  </div>
+</footer>
+<button id="toTop" aria-label="Ba leten"><i class="bi bi-arrow-up"></i></button>
+
+<script src="{% static 'vendor/bootstrap/bootstrap.bundle.min.js' %}" defer></script>
+<script src="{% static 'js/main.js' %}" defer></script>
+</body>
+</html>
